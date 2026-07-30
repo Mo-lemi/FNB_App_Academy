@@ -10,7 +10,7 @@ else:
     division = round(number_one / number_two, 2)
     floor_division = round(number_one // number_two, 2)
     modulus = round(number_one % number_two, 2)
-
+    
     print(f"{'Operation':<15} {'Result':>10}")
     print(f"{'-' * 15:<15} {'-' * 10:>10}")
     print(f"{'Addition':<15} {addition:>10}")
