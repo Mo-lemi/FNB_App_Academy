@@ -1,3 +1,5 @@
+#Unit 1 Practical Task: Student Information
+
 first_name = str(input("Enter your first name: ")).upper().title()
 surname = str(input("Enter your surname: ")).upper().title()
 age = int(input("Enter your age: "))

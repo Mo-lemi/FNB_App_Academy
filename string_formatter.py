@@ -1,3 +1,5 @@
+#Unit 2 Practical Task : String Formatter
+
 first_name = str(input("Enter your first name: "))
 last_name = str(input("Enter your last name: "))
 bio_message = str(input("Enter a short bio about yourself: ")).strip()

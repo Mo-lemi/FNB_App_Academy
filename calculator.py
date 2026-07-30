@@ -1,3 +1,4 @@
+# Unit 3 Practical task: Calculator
 number_one = float(input("Enter the first number: "))
 number_two = float(input("Enter the second number: "))
 
