@@ -19,7 +19,7 @@ def greet(name):
         greet("Thabo")  ->  "Hello, Thabo!"
     """
     # TODO: build and return the greeting string
-    return "Hello" + ", " + name + "!"
+    return f"Hello, {name}!"
 
 
 def rectangle_area(length, width):
@@ -30,7 +30,7 @@ def rectangle_area(length, width):
         rectangle_area(5, 4)  ->  20.0
     """
     # TODO: return length multiplied by width
-    return float(length) * float(width)
+    return float(length * width)
 
 
 def is_even(number):
@@ -44,10 +44,7 @@ def is_even(number):
         is_even(7)   ->  False
     """
     # TODO
-    if number % 2 == 0:
-        return True
-    else:
-        return False
+    return number % 2 == 0
 
 
 def count_vowels(text):
@@ -60,9 +57,8 @@ def count_vowels(text):
     """
     # TODO: loop through the characters and count the vowels
     count = 0
-    vowels = "aeiou"
-    for l in text:
-        if l.lower() in vowels:
+    for char in text:
+        if char.lower() in "aeiou":
             count += 1
     return count
 
@@ -76,10 +72,10 @@ def factorial(n):
         factorial(5)  ->  120
     """
     # TODO: use a loop or recursion
-    if n == 0 or n == 1:
-        return 1
-    return n * factorial(n - 1)
-
+    result = 1
+    for i in range(2, n + 1):
+        result *= i
+    return result
 
 
 def apply_discount(price, percentage=10):
