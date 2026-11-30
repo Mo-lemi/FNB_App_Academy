@@ -125,19 +125,21 @@ def main(page: ft.Page):
         )
 
     def error_panel(message):
+        content = ft.Column(
+            [
+                ft.Icon(ft.Icons.CLOUD_OFF, size=48, color=ft.Colors.ERROR),
+                ft.Text("Couldn't load the weather", size=18, weight=ft.FontWeight.BOLD),
+                ft.Text(message, text_align=ft.TextAlign.CENTER),
+                ft.Button(content="Try again", icon=ft.Icons.REFRESH, on_click=on_refresh),
+            ],
+            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+            spacing=8,
+        )
+        # Wrapping in a centred Row makes the card full width, matching the weather card.
         return ft.Card(
             content=ft.Container(
                 padding=GAP,
-                content=ft.Column(
-                    [
-                        ft.Icon(ft.Icons.CLOUD_OFF, size=48, color=ft.Colors.ERROR),
-                        ft.Text("Couldn't load the weather", size=18, weight=ft.FontWeight.BOLD),
-                        ft.Text(message, text_align=ft.TextAlign.CENTER),
-                        ft.Button(content="Try again", icon=ft.Icons.REFRESH, on_click=on_refresh),
-                    ],
-                    horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-                    spacing=8,
-                ),
+                content=ft.Row([content], alignment=ft.MainAxisAlignment.CENTER),
             )
         )
 

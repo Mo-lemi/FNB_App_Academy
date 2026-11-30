@@ -131,7 +131,7 @@ def _get_json(url, params):
         response.raise_for_status()
         return response.json()
     except requests.exceptions.ConnectionError:
-        raise WeatherError("No internet connection. Check your network and tap Refresh.")
+        raise WeatherError("No internet connection. Check your network and try again.")
     except requests.exceptions.Timeout:
         raise WeatherError("The weather service took too long to answer. Please try again.")
     except requests.exceptions.HTTPError as e:
