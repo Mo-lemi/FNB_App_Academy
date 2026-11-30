@@ -7,13 +7,13 @@ average = round((marks_a + marks_b + marks_c) / 3, 2)
 
 
 
-# if average >= 80:
-#     print("A")
-# elif average >= 70:
-#     print("B")
-# elif average >= 60:
-#     print("C")
-# elif average >= 50:
-#     print("D")
-# else:
-#     print("F")
+if average >= 80:
+    print("A")
+elif average >= 70:
+    print("B")
+elif average >= 60:
+    print("C")
+elif average >= 50:
+    print("D")
+else:
+    print("F")
