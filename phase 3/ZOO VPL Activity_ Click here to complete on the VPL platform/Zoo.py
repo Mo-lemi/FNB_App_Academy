@@ -1,48 +1,108 @@
-class Cat:
-    # TODO 1: add an extra parameter to the constructor to define the colour
-    # of the cat and store it for use
-    def __init__(self, name, color):
+class Animal:
+
+    def __init__(self, name, age):
         self.name = name
-        self.color = color
+        self.age = age
 
-    def meow(self):
-        print(f"Meow  my name is {self.name}")
+    def makeSound(self):
+        print(f"My name is {self.name} and I am {self.age} years old")
 
-    # TODO 2: Define a method called Jump that takes in a value and prints
-    # "The {color} cat jumps x meters high"
-    # NOTE: the {color} part refers to the colour attribute you defined
-    # in the constructor above.
-    def Jump(self, x):
-        print(f"The {self.color} cat jumps {x} meters high")
+
+class Snake(Animal):
+
+    def __init__(self, name, age, length):
+        super().__init__(name, age)
+        self.length = length
+
+    def makeSound(self):
+        print(f"I am a snake and i go SSSSSSS ")
+
+
+class Lion(Animal):
+
+    def __init__(self, name, age, fColor):
+        super().__init__(name, age)
+        self.furrcolor = fColor
+
+    def makeSound(self):
+        print("I am a lion and i go ROAR")
+
+    def run(self, runSpeed):
+        print(f"I am {self.name} and i am running at a speed of {runSpeed} km/h")
+
+
+class Elephant(Animal):
+
+    # TODO 1: Call the parent class's __init__ using super(),
+    # passing name and age, then set self.trunkLength
+
+    def __init__(self, name, age, trunkLength):
+        super().__init__(name, age)
+        self.trunkLength = trunkLength
+
+    # TODO 2: Override makeSound() so it:
+    #   - calls the base class's makeSound() using super()
+    #   - then prints "GORRRRRRR"
+
+    def makeSound(self):
+        super().makeSound()
+        print("GORRRRRRR")
+
+
+class ZOO:
+
+    def __init__(self, name, animals):
+        self.name = name
+        self.animals = animals
+
+    # TODO 3: complete this method so animals can be added after the Zoo is created
+
+    def addAnimal(self, addAnimal):
+        self.animals.append(addAnimal)
+
+    # TODO 4: complete this method so animals can be removed after creation
+
+    def removeAnimal(self, addAnimal):
+        if addAnimal in self.animals:
+            self.animals.remove(addAnimal)
 
 
 def demo():
-    cat1 = Cat("sussie", "black")
+    L1 = Lion("Bob", 20, "yellow")
+    S1 = Snake("Steve", 15, 900)
 
-    cat2 = Cat("Bob", "orange")
+    listAnimal = [L1, S1]
 
-    # TODO 3: Create a new cat object with name JOHN and colour purple
-    cat3 = Cat("JOHN", "purple")
+    Z1 = ZOO("Johannesburg Zoo", listAnimal)
 
-    cat1.meow()
-    cat2.meow()
+    for A in Z1.animals:
+        A.makeSound()
 
-    cat1.name = "Tiffany"
+    print("--------END OF TEST 1--------")
 
-    # TODO 4: Change the colour of cat 2 to be white and observe the change
-    cat2.color = "white"
+    # TODO 5: Create an instance of Elephant and add it to the zoo
+    # using the addAnimal() method provided
+    E1 = Elephant("Dumbo", 10, 150)
+    Z1.addAnimal(E1)
 
-    cat1.meow()
-    cat2.meow()
+    # If correctly defined, this second loop should now also print
+    # the elephant's info and its sound
+    for A in Z1.animals:
+        A.makeSound()
 
-    # TODO 5: Call the newly defined Jump method on each cat here
-    # and observe what it prints
-    cat1.Jump(2)
-    cat2.Jump(3)
-    cat3.Jump(5)
+    print("--------END OF TEST 2--------")
 
-    # Leave this line as it is - it hands your cats to the marker.
-    return locals()
+    # If removeAnimal is correctly defined the loop below should print
+    # for every animal except the lion
+
+    Z1.removeAnimal(L1)
+
+    for A in Z1.animals:
+        A.makeSound()
+
+    print("--------END OF TEST 3--------")
+
+    return Z1
 
 
 # =====================================================================
@@ -51,20 +111,6 @@ def demo():
 # =====================================================================
 import io
 import contextlib
-
-
-def _colour(obj):
-    for attr in ("color", "colour", "Color", "Colour"):
-        if hasattr(obj, attr):
-            return getattr(obj, attr)
-    return None
-
-
-def _jump(obj):
-    for attr in ("Jump", "jump"):
-        if hasattr(obj, attr):
-            return getattr(obj, attr)
-    return None
 
 
 def _quiet(fn, *args):
@@ -86,29 +132,31 @@ def _main():
 
     try:
         if test == "1":
-            c = Cat("Tester", "red")
-            print(c.name, _colour(c))
+            e = Elephant("Dumbo", 5, 150)
+            print(e.name, e.age, e.trunkLength)
 
         elif test == "2":
-            c = Cat("Tester", "red")
-            out, _ = _quiet(_jump(c), 7)
-            print(out.strip())
+            e = Elephant("Dumbo", 5, 150)
+            out, _ = _quiet(e.makeSound)
+            lines = [l.strip() for l in out.splitlines() if l.strip()]
+            print(len(lines), lines[-1] if lines else "")
 
         elif test == "3":
-            _, made = _quiet(demo)
-            cats = [v for v in made.values() if isinstance(v, Cat)]
-            match = [c for c in cats
-                     if c.name.upper() == "JOHN"
-                     and str(_colour(c)).lower() == "purple"]
-            print(len(match) >= 1)
+            z = ZOO("Test", [])
+            z.addAnimal(Lion("Leo", 4, "gold"))
+            z.addAnimal(Snake("Sid", 2, 100))
+            print(len(z.animals))
 
         elif test == "4":
-            _, made = _quiet(demo)
-            print(str(_colour(made["cat2"])).lower())
+            lion = Lion("Leo", 4, "gold")
+            z = ZOO("Test", [lion, Snake("Sid", 2, 100)])
+            z.removeAnimal(lion)
+            print(len(z.animals), lion in z.animals)
 
         elif test == "5":
-            out, _ = _quiet(demo)
-            print("jumps" in out.lower())
+            _, zoo = _quiet(demo)
+            print(any(isinstance(a, Elephant) for a in zoo.animals),
+                  any(isinstance(a, Lion) for a in zoo.animals))
 
         else:
             print("unknown test")
