@@ -1,8 +1,10 @@
-# OOP activity (Cat class)
+# Unit 2: OOP activity (Cat class)
 
-VPL activity: **"OOP: Click here to complete the activity on the VPL plartform"**
+VPL activity: **"OOP: Click here to complete the activity on the VPL platform"**.
 
-- File to submit: `Zoo.py` **in this folder**. It holds the `Cat` class with `Jump()`.
-- VPL needs the file to be named `Zoo.py`, so keep that name.
-- `OOP.py` is an old copy without the marker code at the bottom. Don't submit it.
-- Don't confuse it with the `Zoo.py` in the `ZOO VPL Activity` folder (the `Animal`/`Lion`/`Snake` classes). That one belongs to a different activity.
+- `OOP.py` holds the `Cat` class: a constructor that also stores a `color`, `meow()`, and a `Jump(x)` method that prints
+  "The {color} cat jumps x meters high". The marker code at the bottom of the file must stay unchanged.
+- Run it and press Enter (or type `demo`) to see the demo: `python OOP.py`
+- If VPL asks for a specific file name when you upload, rename the file to match.
+
+Not to be confused with [unit-2-zoo](../unit-2-zoo/), which is the `Animal`/`Lion`/`Snake`/`Elephant` activity.

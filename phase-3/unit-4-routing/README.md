@@ -1,69 +1,33 @@
-# Routing app
+# Unit 4: Multi-view Flet app with routing
 
-## Run the app
+A Flet app with several screens. Each one is its own `View`, and the app switches between them using routes.
 
-### uv
+| Route | Page |
+|-------|------|
+| `/` or `/home` | Home: links to Settings and Profile in the app bar |
+| `/settings` | Settings page with a Back button |
+| `/profile` | Profile page with a Back button |
+| anything else | Error page |
 
-Run as a desktop app:
+## How to run
 
-```bash
-uv run flet run
+From this folder:
+
+```
+cd src
+python main.py
 ```
 
-Run as a web app:
+Or, with the Flet CLI installed: `flet run` from this folder (it reads `pyproject.toml`, which points to `src/`).
 
-```bash
-uv run flet run --web
-```
+These Flet apps use the newer Flet API (`ft.run`, `page.push_route`), so they need a recent Flet (the version in the capstone's `requirements.txt` works). Flet 0.28 is too old.
 
-For more details on running the app, refer to the [Getting Started Guide](https://flet.dev/docs/).
+## Folders
 
-## Build the app
+- [src/](src/): the app code
+- [tests/](tests/): Flet's integration test template
 
-### Android
+**Note:** `tests/test_main.py` is still the test that came with the Flet project template. It checks a counter
+button that this app doesn't have, so it will fail until it's rewritten for these pages.
 
-```bash
-flet build apk -v
-```
-
-For more details on building and signing `.apk` or `.aab`, refer to the [Android Packaging Guide](https://flet.dev/docs/publish/android/).
-
-### iOS
-
-```bash
-flet build ipa -v
-```
-
-For more details on building and signing `.ipa`, refer to the [iOS Packaging Guide](https://flet.dev/docs/publish/ios/).
-
-### macOS
-
-```bash
-flet build macos -v
-```
-
-For more details on building macOS package, refer to the [macOS Packaging Guide](https://flet.dev/docs/publish/macos/).
-
-### Linux
-
-```bash
-flet build linux -v
-```
-
-For more details on building Linux package, refer to the [Linux Packaging Guide](https://flet.dev/docs/publish/linux/).
-
-### Windows
-
-```bash
-flet build windows -v
-```
-
-For more details on building Windows package, refer to the [Windows Packaging Guide](https://flet.dev/docs/publish/windows/).
-
-### Web
-
-```bash
-flet build web -v
-```
-
-For more details on building Web app, refer to the [Web Packaging Guide](https://flet.dev/docs/publish/web/).
+`Multi-View Apps, Forms & Styling.png` is a screenshot of the Unit 4 lesson page.
