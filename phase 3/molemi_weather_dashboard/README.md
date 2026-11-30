@@ -39,6 +39,7 @@ python -m pytest
 | `storage.py` | `CityStore` class that saves and loads favourite cities as JSON |
 | `tests/test_weather.py` | Unit tests (network calls are mocked) |
 | `data/` | Created automatically to hold `saved_cities.json` |
+| `molemi_weather_dashboard.mp4` | Screen recording demo of the app |
 
 ## What it uses from the course
 
