@@ -1,2 +1,16 @@
+# Python
 __pycache__/
 *.pyc
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Flet build/cache output
+.flet/
+build/
+dist/
+
+# Submission zips (rebuilt from the project folders when needed)
+*.zip
