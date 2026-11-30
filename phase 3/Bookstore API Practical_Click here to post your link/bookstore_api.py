@@ -10,7 +10,7 @@ import requests
 
 # Paste your own mockapi.io "books" endpoint here, e.g.
 # "https://<your-project-id>.mockapi.io/books"
-API_URL = "PASTE_YOUR_MOCKAPI_BOOKS_URL_HERE"
+API_URL = "https://6b0d8491895470b8a1606a96.mockapi.io/books"
 
 
 def get_books():
